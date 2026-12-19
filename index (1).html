@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هاجر & محمد</title>
+  <style>
+    :root {
+      --bg1: #160b14;
+      --bg2: #3b1224;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #fff5f8;
+      --accent: #ff5d8f;
+      --accent2: #ffb703;
+      --glow: rgba(255, 93, 143, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text);
+      background: radial-gradient(circle at top right, #6b1d3d 0%, var(--bg2) 45%, var(--bg1) 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb.one {
+      width: 280px;
+      height: 280px;
+      background: #ff4d6d;
+      top: -60px;
+      right: -60px;
+    }
+    .orb.two {
+      width: 260px;
+      height: 260px;
+      background: #fb8500;
+      bottom: -70px;
+      left: -60px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px var(--glow);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 5vw, 2.35rem);
+      line-height: 1.35;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 0 6px 24px rgba(255, 93, 143, 0.5);
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      opacity: 0.88;
+      margin-bottom: 26px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 14px;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-shawarma {
+      background: linear-gradient(135deg, #ff7b00, #ff4d6d);
+      box-shadow: 0 12px 28px rgba(255, 107, 53, 0.35);
+    }
+
+    .btn-cold {
+      background: linear-gradient(135deg, #ff4d8d, #9b2255);
+      box-shadow: 0 12px 28px rgba(255, 77, 141, 0.35);
+    }
+
+    .response-box {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .response-emoji {
+      font-size: 2.3rem;
+      animation: pop 0.35s ease;
+    }
+
+    .response-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .response-sub {
+      font-size: 0.92rem;
+      opacity: 0.82;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .floating-item {
+      position: fixed;
+      bottom: -40px;
+      font-size: 1.8rem;
+      pointer-events: none;
+      z-index: 2;
+      animation: floatUp 2.4s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-105vh) scale(1.25) rotate(18deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <main class="card">
+    <div class="badge">🔥 حالة طوارئ رسمية</div>
+    <h1>هاجر جعانة موت نار 🔥🤤</h1>
+    <p class="subtitle">اختاري حالتك دلوقتي ومحمد في الخدمة فوريًا</p>
+
+    <div class="actions">
+      <button class="btn-shawarma" onclick="triggerChoice('shawarma')">
+        <span>🌯</span>
+        <span>لو عايزة شاورما تعالي احضني محمد</span>
+      </button>
+
+      <button class="btn-cold" onclick="triggerChoice('cold')">
+        <span>🥶</span>
+        <span>لو سقعانة تعالي في حضن محمد</span>
+      </button>
+    </div>
+
+    <div class="response-box" id="responseBox">
+      <div class="response-emoji">✨</div>
+      <div class="response-text">مستني قرارك يا هاجر</div>
+      <div class="response-sub">دوسي على زرار من الاتنين وهتلاقي الدنيا اتظبطت</div>
+    </div>
+  </main>
+
+  <script>
+    const states = {
+      shawarma: {
+        emoji: "🌯🤗",
+        text: "أحلى شاورما على حساب محمد وحضن معتبر قبل الأكل!",
+        sub: "تومية زيادة، بطاطس مقرمشة، ومحمد مش هيتأخر ثانية",
+        particles: ["🌯", "🥙", "🔥", "❤️"]
+      },
+      cold: {
+        emoji: "🧸❤️",
+        text: "تعالي في حضن محمد فورًا، الدفا كله هنا!",
+        sub: "بطانية، حضن دافي، ومشروب سخن ومفيش سقعة بعد كده",
+        particles: ["🤗", "❤️", "🔥", "✨"]
+      }
+    };
+
+    function triggerChoice(type) {
+      const data = states[type];
+      const box = document.getElementById("responseBox");
+      box.innerHTML = `
+        <div class="response-emoji">${data.emoji}</div>
+        <div class="response-text">${data.text}</div>
+        <div class="response-sub">${data.sub}</div>
+      `;
+
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-item";
+        el.textContent = data.particles[i % data.particles.length];
+        el.style.left = Math.random() * 92 + "vw";
+        el.style.animationDuration = (1.8 + Math.random() * 1.4) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+    }
+  </script>
+</body>
+</html>
